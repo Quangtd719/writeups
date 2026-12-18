@@ -1,0 +1,72 @@
+site_name: Quang — CTF Writeups
+site_description: Writeup CTF của Quang — web, crypto, reverse, pwn, forensics, OSINT, misc
+site_url: https://quangtd719.github.io/writeups/
+repo_url: https://github.com/Quangtd719/writeups
+repo_name: Quangtd719/writeups
+edit_uri: edit/main/docs/
+copyright: © 2026 Quangtd719
+
+theme:
+  name: material
+  language: vi
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.action.edit
+    - toc.follow
+  palette:
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: cyan
+      toggle:
+        icon: material/weather-sunny
+        name: Chuyển sang nền sáng
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: cyan
+      toggle:
+        icon: material/weather-night
+        name: Chuyển sang nền tối
+
+extra_css:
+  - stylesheets/extra.css
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/Quangtd719
+      name: GitHub
+    - icon: material/web
+      link: https://quangtd719.pages.dev
+      name: Trang cá nhân
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - footnotes
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
