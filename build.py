@@ -222,6 +222,8 @@ class Tag:
 
 def load_posts() -> list[Post]:
     posts: list[Post] = []
+    if not SRC.exists():
+        return posts
     for path in sorted(SRC.rglob("*.md")):
         if path.name.startswith("_"):
             continue

@@ -13,17 +13,17 @@
     {% if updated %}<span class="count">cập nhật {{ updated }}</span>{% endif %}
   </div>
 </section>
-<div class="layout">
+<div class="layout{% if not recent and not top_tags %} layout--solo{% endif %}">
   <main id="main" class="content">
     <div class="post-list" id="post-list">
       {% for post in posts %}
         {% include "partials/post-card.html" %}
       {% endfor %}
     </div>
-    <div class="empty" id="empty-state" hidden>
-      <p>Không có writeup nào khớp với từ khoá.</p>
+    <div class="empty" id="empty-state"{% if posts %} hidden{% endif %}>
+      <p>{% if posts %}Không có writeup nào khớp với từ khoá.{% else %}Chưa có writeup nào.{% endif %}</p>
     </div>
   </main>
-  {% include "partials/rail.html" %}
+  {% if recent or top_tags %}{% include "partials/rail.html" %}{% endif %}
 </div>
 {% endblock %}

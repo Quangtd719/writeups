@@ -480,6 +480,10 @@ button {
   gap: 52px;
 }
 
+.layout--solo {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .content {
   min-width: 0;
 }

@@ -13,6 +13,7 @@
   </div>
 </section>
 <main id="main" class="content">
+  {% if tags %}
   <div class="tag-grid">
     {% for t in tags %}
     <section class="tag-block">
@@ -31,5 +32,8 @@
     </section>
     {% endfor %}
   </div>
+  {% else %}
+  <div class="empty">Chưa có thẻ nào. Thẻ được sinh tự động từ frontmatter của writeup.</div>
+  {% endif %}
 </main>
 {% endblock %}

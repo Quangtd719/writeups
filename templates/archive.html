@@ -13,6 +13,7 @@
   </div>
 </section>
 <main id="main" class="content">
+  {% if archive %}
   <div class="archive">
     {% for group in archive %}
     <section class="archive__group">
@@ -31,5 +32,8 @@
     </section>
     {% endfor %}
   </div>
+  {% else %}
+  <div class="empty">Chưa có writeup nào.</div>
+  {% endif %}
 </main>
 {% endblock %}

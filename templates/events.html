@@ -13,6 +13,7 @@
   </div>
 </section>
 <main id="main" class="content">
+  {% if events %}
   <div class="event-grid">
     {% for e in events %}
     <a class="event-card" href="{{ url('events/' ~ e.slug ~ '/') }}">
@@ -25,5 +26,8 @@
     </a>
     {% endfor %}
   </div>
+  {% else %}
+  <div class="empty">Chưa có sự kiện nào. Writeup đầu tiên sẽ xuất hiện ở đây.</div>
+  {% endif %}
 </main>
 {% endblock %}

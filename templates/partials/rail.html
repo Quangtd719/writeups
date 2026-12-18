@@ -1,4 +1,5 @@
 <aside class="rail">
+  {% if recent %}
   <section class="rail__section">
     <div class="rail__label">Mới cập nhật</div>
     <ol class="rail__recent">
@@ -12,6 +13,8 @@
       {% endfor %}
     </ol>
   </section>
+  {% endif %}
+  {% if top_tags %}
   <section class="rail__section">
     <div class="rail__label">Thẻ <a href="{{ url('tags/') }}">tất cả</a></div>
     <div class="rail__tags">
@@ -20,4 +23,5 @@
       {% endfor %}
     </div>
   </section>
+  {% endif %}
 </aside>
