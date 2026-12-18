@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ site.name }} — Web CTF Writeups</title>
+    <link>{{ abs_url('') }}</link>
+    <atom:link href="{{ abs_url('feed.xml') }}" rel="self" type="application/rss+xml"/>
+    <description>{{ site.description }}</description>
+    <language>vi</language>
+    {% for item in feed_posts %}
+    <item>
+      <title>{{ item.post.title }}</title>
+      <link>{{ item.link }}</link>
+      <guid isPermaLink="true">{{ item.link }}</guid>
+      <pubDate>{{ item.pub_date }}</pubDate>
+      <description>{{ item.post.summary }}</description>
+    </item>
+    {% endfor %}
+  </channel>
+</rss>

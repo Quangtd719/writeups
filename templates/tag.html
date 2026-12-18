@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}#{{ tag.name }} — {{ site.name }}{% endblock %}
+{% block crumb %}<a href="{{ url('tags/') }}">tags</a><span class="slash">/</span><span class="crumb-current">{{ tag.slug }}</span>{% endblock %}
+{% block main %}
+<section class="page-head">
+  <div class="page-head__text">
+    <p class="kicker">Thẻ</p>
+    <h1>#{{ tag.name }}</h1>
+    <p class="lede">{{ tag.posts|length }} writeup có gắn thẻ này.</p>
+  </div>
+  <div class="page-head__meta">
+    <a class="ghost-link" href="{{ url('tags/') }}">← Tất cả thẻ</a>
+  </div>
+</section>
+<div class="layout">
+  <main id="main" class="content">
+    <div class="post-list" id="post-list">
+      {% for post in tag.posts %}
+        {% include "partials/post-card.html" %}
+      {% endfor %}
+    </div>
+    <div class="empty" id="empty-state" hidden>
+      <p>Không có writeup nào khớp với từ khoá.</p>
+    </div>
+  </main>
+  {% include "partials/rail.html" %}
+</div>
+{% endblock %}

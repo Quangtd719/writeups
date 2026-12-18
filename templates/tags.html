@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Thẻ — {{ site.name }}{% endblock %}
+{% block crumb %}<span class="crumb-current">~/tags</span>{% endblock %}
+{% block main %}
+<section class="page-head">
+  <div class="page-head__text">
+    <p class="kicker">Chỉ mục</p>
+    <h1>Thẻ</h1>
+    <p class="lede">Kỹ thuật, lỗ hổng và công cụ xuất hiện trong các writeup.</p>
+  </div>
+  <div class="page-head__meta">
+    <span class="count">{{ tags|length }} thẻ</span>
+  </div>
+</section>
+<main id="main" class="content">
+  <div class="tag-grid">
+    {% for t in tags %}
+    <section class="tag-block">
+      <a class="tag-block__head" href="{{ url('tags/' ~ t.slug ~ '/') }}">
+        <span class="tag-block__name">#{{ t.name }}</span>
+        <span class="tag-block__count">{{ t.count }} bài</span>
+      </a>
+      <ul class="tag-block__posts">
+        {% for p in t.posts[:3] %}
+        <li>
+          <a href="{{ url(p.path) }}">{{ p.title }}</a>
+          <span class="tag-block__ctf">{{ p.ctf }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+  </div>
+</main>
+{% endblock %}

@@ -1,0 +1,23 @@
+<aside class="rail">
+  <section class="rail__section">
+    <div class="rail__label">Mới cập nhật</div>
+    <ol class="rail__recent">
+      {% for p in recent %}
+      <li>
+        <a href="{{ url(p.path) }}">
+          <span class="t">{{ p.title }}</span>
+          <span class="d">{{ p.date_display }} · {{ p.ctf }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+  <section class="rail__section">
+    <div class="rail__label">Thẻ <a href="{{ url('tags/') }}">tất cả</a></div>
+    <div class="rail__tags">
+      {% for t in top_tags %}
+      <a href="{{ url('tags/' ~ t.slug ~ '/') }}">#{{ t.name }}<span class="n">{{ t.count }}</span></a>
+      {% endfor %}
+    </div>
+  </section>
+</aside>

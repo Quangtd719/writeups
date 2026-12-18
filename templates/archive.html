@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Lưu trữ — {{ site.name }}{% endblock %}
+{% block crumb %}<span class="crumb-current">~/archive</span>{% endblock %}
+{% block main %}
+<section class="page-head">
+  <div class="page-head__text">
+    <p class="kicker">Toàn bộ</p>
+    <h1>Lưu trữ</h1>
+    <p class="lede">Tất cả writeup, xếp theo thời gian.</p>
+  </div>
+  <div class="page-head__meta">
+    <span class="count">{{ posts|length }} bài</span>
+  </div>
+</section>
+<main id="main" class="content">
+  <div class="archive">
+    {% for group in archive %}
+    <section class="archive__group">
+      <h2 class="archive__year">{{ group.year }}</h2>
+      <ol class="archive__list">
+        {% for p in group.posts %}
+        <li>
+          <a href="{{ url(p.path) }}">
+            <time datetime="{{ p.date_iso }}">{{ p.date_display }}</time>
+            <span class="archive__title">{{ p.title }}</span>
+            <span class="archive__ctf">{{ p.ctf }}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ol>
+    </section>
+    {% endfor %}
+  </div>
+</main>
+{% endblock %}

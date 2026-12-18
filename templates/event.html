@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ event.name }} — {{ site.name }}{% endblock %}
+{% block crumb %}<a href="{{ url('events/') }}">events</a><span class="slash">/</span><span class="crumb-current">{{ event.slug }}</span>{% endblock %}
+{% block main %}
+<section class="page-head">
+  <div class="page-head__text">
+    <p class="kicker">Sự kiện</p>
+    <h1>{{ event.name }}</h1>
+    <p class="lede">{{ event.posts|length }} writeup từ {{ event.name }}.</p>
+  </div>
+  <div class="page-head__meta">
+    <a class="ghost-link" href="{{ url('events/') }}">← Tất cả sự kiện</a>
+  </div>
+</section>
+<div class="layout">
+  <main id="main" class="content">
+    <div class="post-list" id="post-list">
+      {% for post in event.posts %}
+        {% include "partials/post-card.html" %}
+      {% endfor %}
+    </div>
+    <div class="empty" id="empty-state" hidden>
+      <p>Không có writeup nào khớp với từ khoá.</p>
+    </div>
+  </main>
+  {% include "partials/rail.html" %}
+</div>
+{% endblock %}

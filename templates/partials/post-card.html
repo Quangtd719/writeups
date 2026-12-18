@@ -1,0 +1,23 @@
+<article class="post-card" data-search="{{ post.search_text }}">
+  <div class="post-card__body">
+    <div class="post-card__meta">
+      <time datetime="{{ post.date_iso }}">{{ post.date_display }}</time>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="post-card__ctf" href="{{ url('events/' ~ post.ctf_slug ~ '/') }}">{{ post.ctf }}</a>
+    </div>
+    <h2><a href="{{ url(post.path) }}">{{ post.title }}</a></h2>
+    <p class="post-card__excerpt">{{ post.summary }}</p>
+    <div class="post-card__foot">
+      {% for tag in post.tags[:3] %}
+      <a class="tag" href="{{ url('tags/' ~ tag_slug(tag) ~ '/') }}">#{{ tag }}</a>
+      {% endfor %}
+      <span class="post-card__more" aria-hidden="true">Đọc bài →</span>
+    </div>
+  </div>
+  <a class="post-cover tone-{{ post.tone }}" href="{{ url(post.path) }}" tabindex="-1" aria-hidden="true">
+    {{ post.cover_svg|safe }}
+    <span class="post-cover__kicker">{{ post.ctf }}</span>
+    <span class="post-cover__num">{{ post.number_str }}</span>
+    <span class="post-cover__title">{{ post.title }}</span>
+  </a>
+</article>

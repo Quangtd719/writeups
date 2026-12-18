@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} — {{ site.name }}{% endblock %}
+{% block description %}{{ page.summary }}{% endblock %}
+{% block crumb %}<span class="crumb-current">~/about</span>{% endblock %}
+{% block main %}
+<main id="main" class="content content--page">
+  <article class="post">
+    <header class="post-head">
+      <div class="post-head__meta">
+        <span>Quangtd719</span>
+        <span class="sep" aria-hidden="true"></span>
+        <span>An toàn thông tin · PTIT</span>
+      </div>
+      <h1>{{ page.title }}</h1>
+    </header>
+    <div class="prose">{{ page.content|safe }}</div>
+  </article>
+</main>
+{% endblock %}

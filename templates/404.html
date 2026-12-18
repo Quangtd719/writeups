@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}404 — {{ site.name }}{% endblock %}
+{% block crumb %}<span class="crumb-current">~/404</span>{% endblock %}
+{% block main %}
+<main id="main" class="content content--page">
+  <div class="notfound">
+    <p class="kicker">Lỗi 404</p>
+    <h1>Không tìm thấy trang.</h1>
+    <p>Đường dẫn này không tồn tại, hoặc bài viết đã được chuyển chỗ.</p>
+    <a class="btn" href="{{ url('') }}">← Về trang tổng quan</a>
+  </div>
+</main>
+{% endblock %}

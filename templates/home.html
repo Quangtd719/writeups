@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ site.name }} — Web CTF Writeups{% endblock %}
+{% block crumb %}<span class="crumb-current">~/home</span>{% endblock %}
+{% block main %}
+<section class="page-head">
+  <div class="page-head__text">
+    <p class="kicker">Web exploitation · CTF notes</p>
+    <h1>Writeups</h1>
+    <p class="lede">{{ site.tagline }}</p>
+  </div>
+  <div class="page-head__meta">
+    <span class="count">{{ posts|length }} bài viết</span>
+    {% if updated %}<span class="count">cập nhật {{ updated }}</span>{% endif %}
+  </div>
+</section>
+<div class="layout">
+  <main id="main" class="content">
+    <div class="post-list" id="post-list">
+      {% for post in posts %}
+        {% include "partials/post-card.html" %}
+      {% endfor %}
+    </div>
+    <div class="empty" id="empty-state" hidden>
+      <p>Không có writeup nào khớp với từ khoá.</p>
+    </div>
+  </main>
+  {% include "partials/rail.html" %}
+</div>
+{% endblock %}

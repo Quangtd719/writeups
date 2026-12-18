@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Sự kiện — {{ site.name }}{% endblock %}
+{% block crumb %}<span class="crumb-current">~/events</span>{% endblock %}
+{% block main %}
+<section class="page-head">
+  <div class="page-head__text">
+    <p class="kicker">Sự kiện</p>
+    <h1>Sự kiện</h1>
+    <p class="lede">Các CTF mình đã tham gia và ghi chép lại.</p>
+  </div>
+  <div class="page-head__meta">
+    <span class="count">{{ events|length }} sự kiện</span>
+  </div>
+</section>
+<main id="main" class="content">
+  <div class="event-grid">
+    {% for e in events %}
+    <a class="event-card" href="{{ url('events/' ~ e.slug ~ '/') }}">
+      <span class="event-card__count">{{ e.posts|length }} writeup</span>
+      <h2>{{ e.name }}</h2>
+      <ul>
+        {% for p in e.posts[:4] %}<li>{{ p.title }}</li>{% endfor %}
+      </ul>
+      <span class="event-card__more">Xem writeups →</span>
+    </a>
+    {% endfor %}
+  </div>
+</main>
+{% endblock %}
